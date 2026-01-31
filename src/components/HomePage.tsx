@@ -1135,7 +1135,7 @@ const HomePage: React.FC<HomePageProps> = () => {
     }
 
     const getOptionStyles = (status: string) => {
-        const baseStyles = "w-full flex items-center justify-between space-x-3 px-5 py-2.5 rounded-lg border-2 text-left transition-all duration-200 hover:scale-[1.02] transform"
+        const baseStyles = "w-full flex items-center justify-between space-x-3 px-5 py-2.5 rounded-lg border-2 text-left transition-all duration-200 hover:scale-[1.02] transform backdrop-blur"
         switch (status) {
             case "correct-selected":
                 return `${baseStyles} bg-green-50 border-green-500 text-green-700 dark:bg-green-900/30 dark:border-green-400 dark:text-green-300 animate-pulse`
