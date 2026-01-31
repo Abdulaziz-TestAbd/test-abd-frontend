@@ -1445,7 +1445,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                     onClose={() => setActiveToast(null)}
                 />
             )}
-            <section className="max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-4">
+            <section className="max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-4 sm:pt-0">
                 <div className="flex space-x-4 pb-2">
                     <div className="flex-shrink-0">
                         <button
@@ -1549,7 +1549,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                         />
                     </section>
                 )}
-                <section className="space-y-6">
+                <section className="space-y-6 sm:flex sm:flex-col">
                     {quizzes.map((quiz, index) => (
                         <article
                             key={`quiz-${quiz.id}-${index}`}
@@ -1611,7 +1611,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                     {renderQuestionContent(quiz)}
                                 </div>
                                 <div
-                                    className="flex flex-row justify-between sm:flex-row sm:justify-between sm:items-center gap-4 pt-4 border-t mb-2 border-gray-700"
+                                    className="flex flex-row justify-between sm:flex-row sm:justify-between sm:items-center gap-4 pt-4 border-t mb-2 border-gray-700 sm:mr-auto"
                                 >
                                     <div className="flex space-x-6 w-auto">
                                         <div className="flex items-center space-x-2 text-green-600">
@@ -1631,7 +1631,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                     </div>
                                     <div className="flex items-center justify-end space-x-3 w-auto">
                                         <button
-                                            className="p-3 rounded-full transition-all bg-transparent backdrop-blur border border-white duration-200 hover:scale-110 transform"
+                                            className="p-3 rounded-full transition-all bg-transparent backdrop-blur border border-white duration-200 hover:scale-110 transform sm:border-none sm:border"
                                             onClick={() => shareQuestion(quiz.id)}
                                         >
                                             <Share size={20} className="text-white"/>
