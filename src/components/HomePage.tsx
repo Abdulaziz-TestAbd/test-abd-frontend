@@ -1462,7 +1462,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                         />
                     </section>
                 )}
-                <section className="space-y-6 sm:flex sm:flex-col">
+                <section className="sm:flex sm:flex-col">
                     {quizzes.map((quiz, index) => (
                         <article
                             key={`quiz-${quiz.id}-${index}`}
