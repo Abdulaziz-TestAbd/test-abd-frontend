@@ -1569,6 +1569,12 @@ const HomePage: React.FC<HomePageProps> = () => {
                                                 }
                                             />
                                         </button>
+                                        <button
+                                            className="p-3 rounded-full transition-all backdrop-blur duration-200 hover:scale-110 transform"
+                                            aria-label="Filter"
+                                        >
+                                            <Filter size={20} className="text-white"/>
+                                        </button>
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-start justify-center gap-1">
