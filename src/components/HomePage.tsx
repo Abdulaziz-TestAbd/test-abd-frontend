@@ -1688,10 +1688,13 @@ const HomePage: React.FC<HomePageProps> = () => {
                         </div>
                         <div className="flex gap-3">
                             <button
-                                onClick={() => setShowFilterModal(false)}
-                                className="flex-1 px-4 py-2 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition-all"
+                                onClick={() => {
+                                    setShowFilterModal(false)
+                                    window.history.back()
+                                }}
+                                className="flex-1 px-4 py-2 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition-all flex items-center justify-center gap-2"
                             >
-                                Yopish
+                                <span>← Orqaga</span>
                             </button>
                             <button
                                 onClick={() => {
