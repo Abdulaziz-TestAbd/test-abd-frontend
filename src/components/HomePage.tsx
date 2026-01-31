@@ -1670,17 +1670,11 @@ const HomePage: React.FC<HomePageProps> = () => {
                                 <button
                                     key={category}
                                     onClick={() => toggleCategory(category)}
-                                    className={`rounded-lg border-2 transition-all duration-200 text-sm font-medium ${
+                                    className={`p-3 sm:p-3 rounded-lg border-2 transition-all duration-200 text-sm font-medium ${
                                         selectedCategories.has(category)
                                             ? "bg-blue-600 border-blue-600 text-white"
                                             : "border-gray-600 text-gray-300 hover:border-gray-500"
                                     }`}
-                                    style={{
-                                        padding: "12px",
-                                        "@media (max-width: 640px)": {
-                                            padding: "10px 0",
-                                        },
-                                    }}
                                 >
                                     {category}
                                 </button>
