@@ -24,6 +24,7 @@ import {
     Search,
     PlusSquare,
     Video,
+    Filter,
 } from "lucide-react"
 import {quizAPI, authAPI, accountsAPI} from "../utils/api"
 import AnimatedLiveProfile from './live_quiz/AnimatedLiveProfile.tsx';
@@ -856,6 +857,41 @@ const HomePage: React.FC<HomePageProps> = () => {
 
     const [showNotifications, setShowNotifications] = useState(false)
     const [showUserProfiles, setShowUserProfiles] = useState(false)
+    const [showFilterModal, setShowFilterModal] = useState(false)
+    const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
+
+    const categories = [
+        "Adabiyot",
+        "Biografiya",
+        "Biologiya",
+        "Fizika",
+        "Geografiya",
+        "Huquq asoslari",
+        "Informatika",
+        "Inglis tili",
+        "IQ",
+        "Iqtisodiyot",
+        "Kimyo",
+        "Matematika",
+        "Moliya",
+        "Ona tili",
+        "Rus tili",
+        "Sport",
+        "Tarix",
+        "Texnologiya",
+    ]
+
+    const toggleCategory = (category: string) => {
+        setSelectedCategories((prev) => {
+            const newSet = new Set(prev)
+            if (newSet.has(category)) {
+                newSet.delete(category)
+            } else {
+                newSet.add(category)
+            }
+            return newSet
+        })
+    }
 
     const fetchQuizzes = async (url?: string) => {
         setLoading(true)
@@ -1135,7 +1171,7 @@ const HomePage: React.FC<HomePageProps> = () => {
     }
 
     const getOptionStyles = (status: string) => {
-        const baseStyles = "w-full flex items-center justify-between space-x-3 p-4 sm:p-5 rounded-lg border-2 text-left transition-all duration-200 hover:scale-[1.02] transform"
+        const baseStyles = "w-full flex items-center justify-between space-x-3 px-5 py-2.5 rounded-lg border-2 text-left transition-all duration-200 hover:scale-[1.02] transform backdrop-blur"
         switch (status) {
             case "correct-selected":
                 return `${baseStyles} bg-green-50 border-green-500 text-green-700 dark:bg-green-900/30 dark:border-green-400 dark:text-green-300 animate-pulse`
@@ -1445,93 +1481,6 @@ const HomePage: React.FC<HomePageProps> = () => {
                     onClose={() => setActiveToast(null)}
                 />
             )}
-            <section className="max-w-2xl mx-auto px-4 sm:px-6 pt-20 pb-4">
-                <div className="flex space-x-4 pb-2">
-                    <div className="flex-shrink-0">
-                        <button
-                            onClick={handleCreateLiveQuiz}
-                            className="flex flex-col items-center space-y-2 hover:scale-105 transform transition-all duration-200"
-                        >
-                            <div
-                                className="w-16 h-16 rounded-full border-2 border-dashed flex items-center justify-center transition-all duration-200 hover:border-blue-500 border-gray-600 bg-gray-800"
-                            >
-                                <img
-                                    src="/live-quiz.png"
-                                    alt="Jonli viktorina"
-                                    className="w-15 h-15 object-contain"
-                                />
-                            </div>
-                            <span className="text-xs text-center max-w-[70px] truncate">Jonli</span>
-                        </button>
-                    </div>
-                    {groupedStories.map((groupedStory, index) => (
-                        <div key={`user-${groupedStory.user.id}`} className="flex-shrink-0">
-                            {groupedStory.latestStory.type === "live_quiz" ? (
-                                <button
-                                    onClick={() => handleLiveQuizClick(groupedStory.latestStory.id)}
-                                    className="flex flex-col items-center space-y-2 hover:scale-105 transform transition-all duration-200"
-                                >
-                                    <div className="relative">
-                                        <AnimatedLiveProfile
-                                            profileImage={`https://backend.testabd.uz${groupedStory.user.profile_image || "/media/defaultuseravatar.png"}`}
-                                            username={groupedStory.user.username}
-                                            size={64}
-                                        />
-                                        {groupedStory.stories.length > 1 && (
-                                            <div
-                                                className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
-                                                {groupedStory.stories.length}
-                                            </div>
-                                        )}
-                                    </div>
-                                    <span
-                                        className="text-xs text-center max-w-[70px] truncate">{groupedStory.user.username}</span>
-                                </button>
-                            ) : (
-                                <button
-                                    onClick={() => handleStoryClick(groupedStory)}
-                                    className="flex flex-col items-center space-y-2 hover:scale-105 transform transition-all duration-200"
-                                >
-                                    <div className="relative">
-                                        <div
-                                            className={`w-16 h-16 rounded-full p-0.5 ${groupedStory.latestStory.type === "test"
-                                                ? "bg-gradient-to-tr from-blue-400 to-purple-600"
-                                                : "bg-gradient-to-tr from-green-400 to-blue-500"
-                                            }`}
-                                        >
-                                            <div
-                                                className="w-full h-full rounded-full overflow-hidden border-2 border-gray-800"
-                                            >
-                                                <img
-                                                    src={`https://backend.testabd.uz${groupedStory.user.profile_image || "/media/defaultuseravatar.png"}`}
-                                                    alt={groupedStory.user.username}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            </div>
-                                        </div>
-                                        {groupedStory.stories.length > 1 && (
-                                            <div
-                                                className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
-                                                {groupedStory.stories.length}
-                                            </div>
-                                        )}
-                                    </div>
-                                    <span
-                                        className="text-xs text-center max-w-[70px] truncate">{groupedStory.user.username}</span>
-                                    <div
-                                        className={`text-xs px-2 py-0.5 rounded-full ${groupedStory.latestStory.type === "test"
-                                            ? "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300"
-                                            : "bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-300"
-                                        }`}
-                                    >
-                                        {groupedStory.latestStory.type === "test" ? "Test" : "Savol"}
-                                    </div>
-                                </button>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </section>
             {showStoriesViewer && (
                 <StoriesViewer
                     stories={selectedUserStories}
@@ -1541,7 +1490,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                     onQuestionAnswer={handleStoryQuestionAnswer}
                 />
             )}
-            <main className="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+            <main className="mx-auto pb-24" style={{maxWidth: "672px", padding: "65px 0 96px"}}>
                 {showUserProfiles && (
                     <section className="mb-8">
                         <UserProfilesSection
@@ -1549,7 +1498,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                         />
                     </section>
                 )}
-                <section className="space-y-6">
+                <section className="sm:flex sm:flex-col">
                     {quizzes.map((quiz, index) => (
                         <article
                             key={`quiz-${quiz.id}-${index}`}
@@ -1561,7 +1510,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                 backgroundRepeat: "no-repeat",
                             }}
                         >
-                            <div className="flex flex-col w-full h-full p-4 sm:p-6 rounded-2xl" style={{backgroundColor: "rgba(0,0,0,0.65)"}}>
+                            <div className="flex flex-col w-full h-full p-6" style={{backgroundColor: "rgba(0,0,0,0.65)", borderStyle: "none", borderWidth: "1px", overflow: "hidden"}}>
                                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-6">
                                     <div className="flex items-center space-x-3">
                                         <a href={`/profile/${quiz.user?.username}`}>
@@ -1601,6 +1550,12 @@ const HomePage: React.FC<HomePageProps> = () => {
                                             </div>
                                         </a>
                                     </div>
+                                    <button
+                                        onClick={() => handleFollowUser(quiz.user.id)}
+                                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-200"
+                                    >
+                                        Kuzatish
+                                    </button>
                                 </div>
                                 <div className="mb-6">
                                     <h2
@@ -1611,7 +1566,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                     {renderQuestionContent(quiz)}
                                 </div>
                                 <div
-                                    className="flex flex-row justify-between sm:flex-row sm:justify-between sm:items-center gap-4 pt-4 border-t mb-2 border-gray-700"
+                                    className="flex flex-row justify-between sm:flex-row sm:justify-between sm:items-center gap-4 pt-4 border-t mb-2 border-gray-700 sm:mr-auto"
                                 >
                                     <div className="flex space-x-6 w-auto">
                                         <div className="flex items-center space-x-2 text-green-600">
@@ -1631,14 +1586,14 @@ const HomePage: React.FC<HomePageProps> = () => {
                                     </div>
                                     <div className="flex items-center justify-end space-x-3 w-auto">
                                         <button
-                                            className="p-3 rounded-full transition-all bg-transparent backdrop-blur border border-white duration-200 hover:scale-110 transform"
+                                            className="p-3 rounded-full transition-all bg-transparent backdrop-blur border border-white duration-200 hover:scale-110 transform sm:border-none sm:border"
                                             onClick={() => shareQuestion(quiz.id)}
                                         >
                                             <Share size={20} className="text-white"/>
                                         </button>
                                         <button
                                             onClick={() => saveQuiz(quiz.id)}
-                                            className="p-3 rounded-full transition-all border border-white backdrop-blur duration-200 hover:scale-110 transform"
+                                            className="p-3 rounded-full transition-all backdrop-blur duration-200 hover:scale-110 transform"
                                         >
                                             <Bookmark
                                                 size={20}
@@ -1648,6 +1603,13 @@ const HomePage: React.FC<HomePageProps> = () => {
                                                         : "text-white"
                                                 }
                                             />
+                                        </button>
+                                        <button
+                                            onClick={() => setShowFilterModal(true)}
+                                            className="p-3 rounded-full transition-all backdrop-blur duration-200 hover:scale-110 transform"
+                                            aria-label="Filter"
+                                        >
+                                            <Filter size={20} className="text-white"/>
                                         </button>
                                     </div>
                                 </div>
@@ -1691,6 +1653,56 @@ const HomePage: React.FC<HomePageProps> = () => {
                 onMarkAsRead={markAsRead}
                 onMarkAllAsRead={markAllAsRead}
             />
+            {showFilterModal && (
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-gray-800 rounded-lg p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
+                        <div className="flex justify-between items-center mb-6">
+                            <h2 className="text-xl font-bold text-white">Kategoriyalar</h2>
+                            <button
+                                onClick={() => setShowFilterModal(false)}
+                                className="text-gray-400 hover:text-white transition-colors"
+                            >
+                                <X size={24}/>
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 mb-6">
+                            {categories.map((category) => (
+                                <button
+                                    key={category}
+                                    onClick={() => toggleCategory(category)}
+                                    className={`p-3 sm:p-3 rounded-lg border-2 transition-all duration-200 text-sm font-medium ${
+                                        selectedCategories.has(category)
+                                            ? "bg-blue-600 border-blue-600 text-white"
+                                            : "border-gray-600 text-gray-300 hover:border-gray-500"
+                                    }`}
+                                >
+                                    {category}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => {
+                                    setShowFilterModal(false)
+                                    window.history.back()
+                                }}
+                                className="flex-1 px-4 py-2 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition-all flex items-center justify-center gap-2"
+                            >
+                                <span>← Orqaga</span>
+                            </button>
+                            <button
+                                onClick={() => {
+                                    // Apply filter logic here
+                                    setShowFilterModal(false)
+                                }}
+                                className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all"
+                            >
+                                Qo'llash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
