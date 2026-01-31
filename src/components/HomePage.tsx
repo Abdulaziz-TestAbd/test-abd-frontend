@@ -1454,7 +1454,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                     onQuestionAnswer={handleStoryQuestionAnswer}
                 />
             )}
-            <main className="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+            <main className="max-w-2xl mx-auto px-4 sm:px-6 pb-24 pt-20">
                 {showUserProfiles && (
                     <section className="mb-8">
                         <UserProfilesSection
