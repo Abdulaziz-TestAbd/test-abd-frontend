@@ -24,6 +24,7 @@ import {
     Search,
     PlusSquare,
     Video,
+    Filter,
 } from "lucide-react"
 import {quizAPI, authAPI, accountsAPI} from "../utils/api"
 import AnimatedLiveProfile from './live_quiz/AnimatedLiveProfile.tsx';
