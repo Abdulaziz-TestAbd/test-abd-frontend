@@ -1551,7 +1551,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                         </button>
                                         <button
                                             onClick={() => saveQuiz(quiz.id)}
-                                            className="p-3 rounded-full transition-all border border-white backdrop-blur duration-200 hover:scale-110 transform"
+                                            className="p-3 rounded-full transition-all backdrop-blur duration-200 hover:scale-110 transform"
                                         >
                                             <Bookmark
                                                 size={20}
