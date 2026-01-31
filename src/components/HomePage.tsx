@@ -1653,6 +1653,53 @@ const HomePage: React.FC<HomePageProps> = () => {
                 onMarkAsRead={markAsRead}
                 onMarkAllAsRead={markAllAsRead}
             />
+            {showFilterModal && (
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-gray-800 rounded-lg p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
+                        <div className="flex justify-between items-center mb-6">
+                            <h2 className="text-xl font-bold text-white">Kategoriyalar</h2>
+                            <button
+                                onClick={() => setShowFilterModal(false)}
+                                className="text-gray-400 hover:text-white transition-colors"
+                            >
+                                <X size={24}/>
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 mb-6">
+                            {categories.map((category) => (
+                                <button
+                                    key={category}
+                                    onClick={() => toggleCategory(category)}
+                                    className={`p-3 rounded-lg border-2 transition-all duration-200 text-sm font-medium ${
+                                        selectedCategories.has(category)
+                                            ? "bg-blue-600 border-blue-600 text-white"
+                                            : "border-gray-600 text-gray-300 hover:border-gray-500"
+                                    }`}
+                                >
+                                    {category}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setShowFilterModal(false)}
+                                className="flex-1 px-4 py-2 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition-all"
+                            >
+                                Yopish
+                            </button>
+                            <button
+                                onClick={() => {
+                                    // Apply filter logic here
+                                    setShowFilterModal(false)
+                                }}
+                                className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all"
+                            >
+                                Qo'llash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
