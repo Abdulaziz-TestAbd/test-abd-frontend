@@ -857,6 +857,41 @@ const HomePage: React.FC<HomePageProps> = () => {
 
     const [showNotifications, setShowNotifications] = useState(false)
     const [showUserProfiles, setShowUserProfiles] = useState(false)
+    const [showFilterModal, setShowFilterModal] = useState(false)
+    const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
+
+    const categories = [
+        "Adabiyot",
+        "Biografiya",
+        "Biologiya",
+        "Fizika",
+        "Geografiya",
+        "Huquq asoslari",
+        "Informatika",
+        "Inglis tili",
+        "IQ",
+        "Iqtisodiyot",
+        "Kimyo",
+        "Matematika",
+        "Moliya",
+        "Ona tili",
+        "Rus tili",
+        "Sport",
+        "Tarix",
+        "Texnologiya",
+    ]
+
+    const toggleCategory = (category: string) => {
+        setSelectedCategories((prev) => {
+            const newSet = new Set(prev)
+            if (newSet.has(category)) {
+                newSet.delete(category)
+            } else {
+                newSet.add(category)
+            }
+            return newSet
+        })
+    }
 
     const fetchQuizzes = async (url?: string) => {
         setLoading(true)
