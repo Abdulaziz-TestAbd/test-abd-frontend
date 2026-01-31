@@ -1474,7 +1474,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                 backgroundRepeat: "no-repeat",
                             }}
                         >
-                            <div className="flex flex-col w-full h-full p-4 sm:p-6 rounded-2xl" style={{backgroundColor: "rgba(0,0,0,0.65)"}}>
+                            <div className="flex flex-col w-full h-full p-6" style={{backgroundColor: "rgba(0,0,0,0.65)", borderStyle: "none", borderWidth: "1px", overflow: "hidden"}}>
                                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-6">
                                     <div className="flex items-center space-x-3">
                                         <a href={`/profile/${quiz.user?.username}`}>
