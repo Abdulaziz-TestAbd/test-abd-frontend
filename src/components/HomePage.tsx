@@ -1514,6 +1514,12 @@ const HomePage: React.FC<HomePageProps> = () => {
                                             </div>
                                         </a>
                                     </div>
+                                    <button
+                                        onClick={() => handleFollowUser(quiz.user.id)}
+                                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-200"
+                                    >
+                                        Kuzatish
+                                    </button>
                                 </div>
                                 <div className="mb-6">
                                     <h2
