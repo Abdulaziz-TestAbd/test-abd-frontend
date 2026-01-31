@@ -1605,6 +1605,7 @@ const HomePage: React.FC<HomePageProps> = () => {
                                             />
                                         </button>
                                         <button
+                                            onClick={() => setShowFilterModal(true)}
                                             className="p-3 rounded-full transition-all backdrop-blur duration-200 hover:scale-110 transform"
                                             aria-label="Filter"
                                         >
