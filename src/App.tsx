@@ -3,7 +3,8 @@ import {Routes, Route, Navigate, useLocation} from 'react-router-dom';
 import {useAuth} from './contexts/AuthContext';
 import HomePage from './components/HomePage';
 import SearchPage from './components/SearchPage';
-import QuizPage from './components/QuizPage/QuizPage.tsx';
+import EbookReaderPage from './components/EbookReaderPage.tsx';
+import ReadingChat from './components/ReadingChat.tsx';
 import BottomNavigation from './components/components/BottomNavigation.tsx';
 import LoginPage from './components/auth/LoginPage';
 import RegisterPage from './components/auth/RegisterPage';
@@ -135,7 +136,7 @@ const App: React.FC = () => {
                 <Route path="/quiz" element={
                     <ProtectedRoute>
                         <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
-                            <QuizPage />
+                            <EbookReaderPage />
                             <div className="fixed bottom-0 left-0 right-0 z-[9999]">
                                 <BottomNavigation />
                             </div>
@@ -275,7 +276,7 @@ const App: React.FC = () => {
 
                 <Route path="/quiz" element={
                     <ProtectedRoute>
-                        <QuizPage />
+                        <EbookReaderPage />
                         <BottomNavigation />
                     </ProtectedRoute>
                 } />
