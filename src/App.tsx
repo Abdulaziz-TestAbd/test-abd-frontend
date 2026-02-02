@@ -4,6 +4,7 @@ import {useAuth} from './contexts/AuthContext';
 import HomePage from './components/HomePage';
 import SearchPage from './components/SearchPage';
 import EbookReaderPage from './components/EbookReaderPage.tsx';
+import ReadingChat from './components/ReadingChat.tsx';
 import BottomNavigation from './components/components/BottomNavigation.tsx';
 import LoginPage from './components/auth/LoginPage';
 import RegisterPage from './components/auth/RegisterPage';
