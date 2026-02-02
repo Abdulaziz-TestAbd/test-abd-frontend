@@ -127,11 +127,6 @@ The web development landscape is constantly evolving, so staying updated with th
                 onClick={() => handleSelectBook(book)}
                 className="bg-theme-primary rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow cursor-pointer"
               >
-                {/* Book Cover */}
-                <div className="bg-gradient-to-br from-accent-primary to-accent-secondary h-48 flex items-center justify-center">
-                  <Book size={64} className="text-white" />
-                </div>
-
                 {/* Book Info */}
                 <div className="p-4">
                   <h3 className="text-lg font-bold text-theme-text-primary mb-2">
