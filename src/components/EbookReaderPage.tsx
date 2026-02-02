@@ -105,20 +105,6 @@ The web development landscape is constantly evolving, so staying updated with th
     return (
       <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
         <div className="max-w-6xl mx-auto px-4 py-8">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-              <Book className="text-accent-primary" size={32} />
-              <h1 className="text-3xl font-bold text-theme-text-primary">E-Book Library</h1>
-            </div>
-            <Link
-              to="/"
-              className="p-2 hover:bg-theme-primary rounded-lg transition-colors"
-            >
-              <Home size={24} className="text-theme-text-primary" />
-            </Link>
-          </div>
-
           {/* Books Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {sampleBooks.map((book) => (
