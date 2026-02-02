@@ -28,7 +28,7 @@ const AudioControl = () => {
       </div>
 
       {/* O'ng tomondagi chat ikonasi */}
-      <div className="cursor-pointer hover:opacity-70 transition-opacity ml-2">
+      <div onClick={handleChatClick} className="cursor-pointer hover:opacity-70 transition-opacity ml-2">
         <svg 
           viewBox="0 0 24 24" 
           fill="none" 
