@@ -9,12 +9,12 @@ const EbookReaderPage: React.FC = () => {
     <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20 flex flex-col justify-center items-center">
       <div className="max-w-sm mx-auto flex flex-col justify-center items-center">
         {/* Audio Control */}
-        <div>
+        <div className="flex flex-col">
           <AudioControl />
         </div>
 
         {/* Book Content */}
-        <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ margin: '-4px auto 0', padding: '40px 15px 10px' }}>
+        <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ margin: '0 auto', padding: '10px 15px', fontWeight: '500' }}>
           {/* Content Area */}
           <div className="leading-relaxed whitespace-pre-wrap text-base text-black">
             {readingSheetContent}
