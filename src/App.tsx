@@ -275,7 +275,7 @@ const App: React.FC = () => {
 
                 <Route path="/quiz" element={
                     <ProtectedRoute>
-                        <QuizPage />
+                        <EbookReaderPage />
                         <BottomNavigation />
                     </ProtectedRoute>
                 } />
