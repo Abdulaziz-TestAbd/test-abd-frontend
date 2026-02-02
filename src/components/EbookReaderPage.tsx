@@ -14,9 +14,9 @@ const EbookReaderPage: React.FC = () => {
         </div>
 
         {/* Book Content */}
-        <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ margin: '0 auto', padding: '10px 15px', fontWeight: '500' }}>
+        <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ padding: '10px 15px', fontWeight: '400' }}>
           {/* Content Area */}
-          <div className="leading-relaxed whitespace-pre-wrap text-base text-black">
+          <div className="leading-relaxed whitespace-pre-wrap text-base text-black font-medium">
             {readingSheetContent}
           </div>
         </div>
