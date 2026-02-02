@@ -31,11 +31,6 @@ Saroy darbozasidan ikki kishi kelib kargach,`;
   const [selectedBook, setSelectedBook] = useState<Ebook | null>(defaultBook);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const handleSelectBook = (book: Ebook) => {
-    setSelectedBook(book);
-    setCurrentPage(1);
-  };
-
   const handleNextPage = () => {
     if (selectedBook && currentPage < selectedBook.totalPages) {
       setCurrentPage(currentPage + 1);
