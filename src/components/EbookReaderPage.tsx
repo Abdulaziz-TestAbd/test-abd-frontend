@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Book, Home } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Ebook {
   id: number;
