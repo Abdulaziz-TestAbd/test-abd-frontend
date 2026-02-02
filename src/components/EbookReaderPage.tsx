@@ -12,76 +12,25 @@ interface Ebook {
 }
 
 const EbookReaderPage: React.FC = () => {
-  const [selectedBook, setSelectedBook] = useState<Ebook | null>(null);
+  const readingSheetContent = `1264-inchi hijriy, dalv oyining o'n yettinchisi, qishki kunlarida bir, quyosh botgan, tevarakdan shom azoni eshitiladi...
+Darbozasi sharqii-janubiyga qaratib quril'an bu dong'dor saroyni Toshkand,
+Samarqand va Buxoro saydoqarlarni eqallaganlar, saroyda​gi bir-ikki hujrani istisno qilish bilan boshalanglari musoflirlar ila to'la. Saroy ahli kunduzi ish kuchlaridan bo'shab qo'rqqalarni ko'p hujralar kechlik osh pishirish ila mash'ul, shuning uchun kunduggiga qara'g'anda saroy jonliq: kishilarning shaqillashib so'zlashishlari, xoxolab kulishlari saroyni ko'kkada ko'targuddek.
+Saroyning to'rida boshqalarg'a qara'g'anda ko'rkamak bir hujra, anovi hujralarga kiygiz to'shalgani holda bu hujrada qip-qizil gilam, utttalarda bo'r-korfpllar ko'rriplgan narigilarda qora charoq' sasi'g'iada, bu hujrada sham' yona-dir, o'zga hujralarda yengil tabi'atlik, serchaqlagh'uki bo'rlg'anda bu hujranіng egasi boshqacha yaratilishda. Og'ir tabi'atlik, uluq' qyadalik, ko'rkam va o yuzlik, kelishgan, qora ko'zlik, muradoshsiz qora goshlig'iq endigina murti sabz urgan bir yigit. Bas, bu hujra bino va jihoz yog'idan, ham ega jihatdan diqgatni o'ziga jalb etarlik edi. Qandoq'dir bir xayol ichida o'lturg'uchi bu viqi Toshshandi mashhhur a'yonlaridan bo'lg'an Yusufbek
+
+hojining o'g'li – Otabek.
+Saroy darbozasidan ikki kishi kelib kargach,`;
+
+  const defaultBook: Ebook = {
+    id: 1,
+    title: 'Reading Sheet',
+    author: 'Uzbek Literature',
+    content: readingSheetContent,
+    currentPage: 1,
+    totalPages: 1,
+  };
+
+  const [selectedBook, setSelectedBook] = useState<Ebook | null>(defaultBook);
   const [currentPage, setCurrentPage] = useState(1);
-
-  // Sample e-books data
-  const sampleBooks: Ebook[] = [
-    {
-      id: 1,
-      title: 'Introduction to Programming',
-      author: 'John Smith',
-      content: `Chapter 1: Getting Started with Programming
-
-Programming is the process of writing instructions for a computer to follow. These instructions, called code, are written in programming languages that computers can understand.
-
-Why Learn Programming?
-- Solve real-world problems
-- Create software applications
-- Automate repetitive tasks
-- Build your career in tech
-
-The Basics
-Before diving into actual coding, it's important to understand some fundamental concepts:
-
-1. Variables: Containers for storing data values
-2. Data Types: Different types of data (numbers, text, etc.)
-3. Operators: Symbols that perform operations on values
-4. Control Flow: Making decisions in your code
-
-Getting Started
-To begin your programming journey, you'll need:
-- A text editor or IDE (Integrated Development Environment)
-- A programming language of your choice
-- Patience and practice
-
-Remember, everyone starts as a beginner. The key is consistent practice and never giving up when things get challenging.`,
-      currentPage: 1,
-      totalPages: 10,
-    },
-    {
-      id: 2,
-      title: 'Web Development Fundamentals',
-      author: 'Sarah Johnson',
-      content: `Chapter 2: Understanding Web Development
-
-Web development is the process of creating websites and web applications. It involves multiple technologies working together to create the user experience you see in your browser.
-
-The Three Pillars of Web Development:
-1. HTML (HyperText Markup Language) - Structure
-2. CSS (Cascading Style Sheets) - Styling
-3. JavaScript - Interactivity
-
-Frontend vs Backend
-Frontend development focuses on what users see and interact with. Backend development handles the logic and data on the server side.
-
-Key Technologies
-- HTML5 for modern markup
-- CSS3 for advanced styling
-- JavaScript ES6+ for modern programming
-- Frameworks like React, Vue, or Angular
-
-Getting Started
-1. Learn HTML basics
-2. Master CSS styling
-3. Understand JavaScript fundamentals
-4. Practice building projects
-
-The web development landscape is constantly evolving, so staying updated with the latest trends and technologies is crucial.`,
-      currentPage: 1,
-      totalPages: 8,
-    },
-  ];
 
   const handleSelectBook = (book: Ebook) => {
     setSelectedBook(book);
