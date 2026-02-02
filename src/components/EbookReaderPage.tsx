@@ -49,34 +49,15 @@ Saroy darbozasidan ikki kishi kelib kargach,`;
     }
   };
 
-  // If no book is selected, show the library
-  if (!selectedBook) {
-    return (
-      <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
-        <div className="max-w-6xl mx-auto px-4 py-8">
-          {/* Empty state or placeholder */}
-        </div>
-      </div>
-    );
-  }
-
   // Book reading view
   return (
     <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <button
-            onClick={() => setSelectedBook(null)}
-            className="flex items-center gap-2 text-accent-primary hover:text-accent-secondary transition-colors"
-          >
-            <ChevronLeft size={20} />
-            Back to Library
-          </button>
+        <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-theme-text-primary">
             {selectedBook.title}
           </h1>
-          <div className="w-32" />
         </div>
 
         {/* Book Content */}
