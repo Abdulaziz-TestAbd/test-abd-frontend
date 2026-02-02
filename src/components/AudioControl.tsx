@@ -1,6 +1,13 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const AudioControl = () => {
+  const navigate = useNavigate();
+
+  const handleChatClick = () => {
+    navigate('/reading-chat');
+  };
+
   return (
     <div className="flex items-center gap-4 bg-[#f0ede4] p-4" style={{ width: '400px', alignSelf: 'center', justifyContent: 'center', minHeight: '40px', height: '40px' }}>
       {/* Progress barlar qismi */}
