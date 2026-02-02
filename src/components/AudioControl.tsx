@@ -2,7 +2,7 @@ import React from 'react';
 
 const AudioControl = () => {
   return (
-    <div className="flex items-center gap-4 bg-[#f0ede4] p-4 w-full" style={{ alignSelf: 'center', maxWidth: '400px', justifyContent: 'center', minHeight: '40px', height: '40px' }}>
+    <div className="flex items-center gap-4 bg-[#f0ede4] p-4" style={{ width: '400px', alignSelf: 'center', justifyContent: 'center', minHeight: '40px', height: '40px' }}>
       {/* Progress barlar qismi */}
       <div className="flex flex-col gap-2.5 flex-grow">
         {/* Yashil bar */}
