@@ -12,12 +12,6 @@ const EbookReaderPage: React.FC = () => {
 
         {/* Book Content */}
         <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ margin: '-4px auto 0', padding: '40px 15px 10px' }}>
-          {/* Image */}
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F6880db1514424a109af38df2ca431e27%2Fc0f73e2c4c574bf4ae0a76b808f9c88f?format=webp&width=800&height=1200"
-            alt="Reading sheet header"
-            className="w-full mb-4"
-          />
           {/* Content Area */}
           <div className="leading-relaxed whitespace-pre-wrap text-base text-black">
             {readingSheetContent}
