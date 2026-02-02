@@ -105,32 +105,7 @@ The web development landscape is constantly evolving, so staying updated with th
     return (
       <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
         <div className="max-w-6xl mx-auto px-4 py-8">
-          {/* Books Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sampleBooks.map((book) => (
-              <div
-                key={book.id}
-                onClick={() => handleSelectBook(book)}
-                className="bg-theme-primary rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow cursor-pointer"
-              >
-                {/* Book Info */}
-                <div className="p-4">
-                  <h3 className="text-lg font-bold text-theme-text-primary mb-2">
-                    {book.title}
-                  </h3>
-                  <p className="text-sm text-theme-text-secondary mb-4">
-                    by {book.author}
-                  </p>
-                  <div className="flex items-center justify-between text-xs text-theme-text-secondary">
-                    <span>{book.totalPages} pages</span>
-                    <button className="bg-accent-primary text-white px-3 py-1 rounded hover:bg-opacity-90 transition-all">
-                      Read
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Empty state or placeholder */}
         </div>
       </div>
     );
