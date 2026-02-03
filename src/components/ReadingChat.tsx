@@ -74,7 +74,7 @@ const ReadingChat: React.FC = () => {
               className={`max-w-xs px-4 py-2 rounded-lg ${
                 message.sender === 'user'
                   ? 'bg-accent-primary text-white rounded-br-none'
-                  : 'bg-theme-primary text-theme-text-primary rounded-bl-none'
+                  : 'bg-theme-primary text-white rounded-bl-none'
               }`}
             >
               <p className="text-sm">{message.text}</p>
@@ -108,7 +108,8 @@ const ReadingChat: React.FC = () => {
           <button
             onClick={handleSendMessage}
             disabled={loading || !inputValue.trim()}
-            className="p-2 bg-accent-primary text-white rounded-lg hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="p-2 text-white rounded-lg hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            style={{ backgroundColor: 'rgba(6, 108, 248, 1)' }}
           >
             <Send size={20} />
           </button>
