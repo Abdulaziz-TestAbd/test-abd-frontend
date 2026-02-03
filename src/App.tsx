@@ -233,6 +233,12 @@ const App: React.FC = () => {
                     </ProtectedRoute>
                 } />
 
+                <Route path="/reading-chat" element={
+                    <ProtectedRoute>
+                        <ReadingChat />
+                    </ProtectedRoute>
+                } />
+
                 <Route path="/create/new-block" element={
                     <ProtectedRoute>
                         <CreateNewBlock />
