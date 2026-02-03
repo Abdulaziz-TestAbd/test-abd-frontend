@@ -6,15 +6,15 @@ const EbookReaderPage: React.FC = () => {
 
   // Book reading view
   return (
-    <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20 flex flex-col justify-center items-center">
-      <div className="max-w-sm mx-auto flex flex-col justify-center items-center">
+    <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20 flex flex-col items-center">
+      <div className="max-w-sm mx-auto flex flex-col h-full w-full">
         {/* Audio Control */}
-        <div className="flex flex-col">
+        <div className="flex flex-col flex-shrink-0">
           <AudioControl />
         </div>
 
         {/* Book Content */}
-        <div className="bg-amber-50 shadow-lg overflow-hidden" style={{ padding: '10px 15px', fontWeight: '400' }}>
+        <div className="bg-amber-50 shadow-lg overflow-y-auto flex-1" style={{ padding: '10px 15px', fontWeight: '400' }}>
           {/* Content Area */}
           <div className="leading-relaxed whitespace-pre-wrap text-base text-black font-medium">
             {readingSheetContent}
