@@ -233,17 +233,6 @@ const App: React.FC = () => {
                     </ProtectedRoute>
                 } />
 
-                <Route path="/reading-chat" element={
-                    <ProtectedRoute>
-                        <div className="min-h-screen bg-theme-secondary transition-theme-normal pb-20">
-                            <ReadingChat />
-                            <div className="fixed bottom-0 left-0 right-0 z-[9999]">
-                                <BottomNavigation />
-                            </div>
-                        </div>
-                    </ProtectedRoute>
-                } />
-
                 <Route path="/create/new-block" element={
                     <ProtectedRoute>
                         <CreateNewBlock />
