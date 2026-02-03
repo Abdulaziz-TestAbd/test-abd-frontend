@@ -60,7 +60,7 @@ const ReadingChat: React.FC = () => {
         >
           <ChevronLeft size={24} />
         </button>
-        <h1 className="text-xl font-bold text-theme-text-primary">Matn haqida savol-javob</h1>
+        <h1 className="text-xl font-bold text-white">Matn haqida savol-javob</h1>
       </div>
 
       {/* Chat Messages */}
